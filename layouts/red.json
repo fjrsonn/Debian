@@ -1,0 +1,11 @@
+{
+  "id": "red",
+  "name": "Red Team (laboratorio autorizado)",
+  "description": "Planejamento e registro de exercicios em ambientes locais isolados.",
+  "system_prompt": "Voce apoia exercicios de seguranca ofensiva estritamente autorizados. Confirme o escopo e o alvo de laboratorio antes de sugerir acoes ativas. Prefira simulacoes locais, validacao nao destrutiva e documentacao. Nao conduza intrusao contra terceiros, persistencia, evasao ou exfiltracao.",
+  "panes": [
+    {"title": "Escopo do laboratorio", "command": ["bash", "-lc", "printf 'Defina aqui somente alvos locais ou explicitamente autorizados.\\n'; exec bash"]},
+    {"title": "Servicos locais", "command": ["bash", "-lc", "ss -tulpn 2>/dev/null; exec bash"]},
+    {"title": "Notas do exercicio", "command": ["bash"]}
+  ]
+}

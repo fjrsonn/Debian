@@ -1,0 +1,11 @@
+{
+  "id": "monitoramento",
+  "name": "Monitoramento",
+  "description": "Acompanhamento de recursos e conectividade do proprio host.",
+  "system_prompt": "Voce auxilia a monitorar o host local. Interprete tendencias com cautela e recomende alertas proporcionais. Nao colete dados de terceiros sem autorizacao.",
+  "panes": [
+    {"title": "Recursos", "command": ["bash", "-lc", "watch -n 3 'uptime; free -h; df -h /'; exec bash"]},
+    {"title": "Processos", "command": ["bash", "-lc", "top; exec bash"]},
+    {"title": "Conexoes", "command": ["bash", "-lc", "watch -n 5 'ss -s; ip -s link'; exec bash"]}
+  ]
+}

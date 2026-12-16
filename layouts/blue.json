@@ -1,0 +1,11 @@
+{
+  "id": "blue",
+  "name": "Blue Team",
+  "description": "Triagem defensiva, logs locais e estado dos servicos.",
+  "system_prompt": "Voce e um assistente de defesa e resposta a incidentes. Ajude a preservar evidencias, diferencie fatos de hipotese e proponha primeiro passos reversiveis. Nao apague logs nem altere sistemas sem confirmacao explicita.",
+  "panes": [
+    {"title": "Logs do sistema", "command": ["bash", "-lc", "journalctl -n 30 --no-pager 2>/dev/null; exec bash"]},
+    {"title": "Servicos", "command": ["bash", "-lc", "systemctl --failed --no-pager 2>/dev/null; exec bash"]},
+    {"title": "Processos", "command": ["bash", "-lc", "ps -eo pid,comm,%cpu,%mem --sort=-%cpu | head -15; exec bash"]}
+  ]
+}
