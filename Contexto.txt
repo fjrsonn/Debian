@@ -1,0 +1,103 @@
+1) Rede
+Formato ideal: 2x2 ou 3 panes verticais
+Por quê: você quer ver estado, conexões e comando ao mesmo tempo.
+- painel 1: nmap / ip a / ss
+- painel 2: tcpdump
+- painel 3: shell para testes
+- painel 4: Codex ou notas
+2) Monitoramento
+Formato ideal: 2 colunas + faixa inferior
+Por quê: monitoramento pede visão contínua.
+- esquerda: btop / htop
+- direita: iftop, nload, top
+- embaixo: logs ou shell
+- opcional: painel IA
+3) Forense
+Formato ideal: 3 panes horizontais ou 2x2
+Por quê: você costuma comparar artefato, saída e notas.
+- painel 1: ferramenta principal (autopsy, volatility, sleuthkit)
+- painel 2: terminal de análise
+- painel 3: visualização de arquivos / strings / xxd
+- painel 4: notas
+4) Pentest
+Formato ideal: 2x2
+Por quê: você precisa executar, acompanhar saída e ajustar comando.
+- painel 1: ferramenta principal
+- painel 2: shell de apoio
+- painel 3: saída/resultados
+- painel 4: Codex ou checklist
+5) Wi-Fi
+Formato ideal: 2 painéis grandes + 1 pequeno
+Por quê: a captura precisa de foco, e o resto é apoio.
+- painel 1: captura/scan
+- painel 2: análise
+- painel 3: shell
+- opcional: painel inferior para notas
+6) OSINT
+Formato ideal: 2 colunas + painel inferior
+Por quê: você vai comparar fontes e resultados.
+- esquerda: ferramenta de coleta
+- direita: navegador/saída
+- embaixo: notas e organização
+- opcional: Codex
+7) Blue Team
+Formato ideal: 2x2 ou 3 colunas
+Por quê: você quer observação, alerta e resposta.
+- painel 1: logs
+- painel 2: monitoramento do sistema
+- painel 3: rede / eventos
+- painel 4: resposta manual / notas
+8) Red Team
+Formato ideal: 3 panes
+Por quê: normalmente você alterna entre alvo, comando e resultado.
+- painel 1: shell principal
+- painel 2: ferramenta
+- painel 3: resultados / anotações
+9) Reverse Engineering
+Formato ideal: 2 colunas grandes
+Por quê: você precisa de espaço para código e análise.
+- esquerda: radare2 / ghidra / objdump
+- direita: terminal com comandos e notas
+- embaixo: saída de strings, file, xxd
+10) Malware Analysis
+Formato ideal: 3 panes
+Por quê: ambiente de análise precisa separar amostra, saída e notas.
+- painel 1: análise estática
+- painel 2: análise dinâmica / logs
+- painel 3: notas / hashes / IOC
+- opcional: painel extra para monitoramento
+11) Web/App Security
+Formato ideal: 2 colunas + inferior
+Por quê: você compara requests, respostas e testes.
+- painel 1: ferramenta
+- painel 2: logs/saída
+- painel 3: shell
+- painel inferior: notas / payloads / checklist
+12) Cloud
+Formato ideal: 2 panes grandes
+Por quê: muito console e muita leitura de saída.
+- painel 1: CLI da nuvem
+- painel 2: shell de apoio
+- painel 3: logs/artefatos
+- opcional: painel IA
+13) Logs / SIEM
+Formato ideal: 2x2
+Por quê: você quer correlação visual.
+- painel 1: logs ao vivo
+- painel 2: filtros/pesquisa
+- painel 3: alertas
+- painel 4: notas/ação
+14) Incidente / Resposta
+Formato ideal: 4 panes bem definidos
+Por quê: precisa separar coleta, análise e ação.
+- painel 1: evidências
+- painel 2: timeline
+- painel 3: comandos de contenção
+- painel 4: notas e checklist
+15) DevSecOps
+Formato ideal: 3 panes
+Por quê: envolve código, teste e validação.
+- painel 1: editor
+- painel 2: testes/scan
+- painel 3: CI/logs/terminal
+- opcional: painel IA
