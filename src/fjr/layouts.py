@@ -34,7 +34,10 @@ def validate(data: Any, path: Path | None = None) -> dict:
         raise LayoutError(f"{where}: id deve usar letras minusculas, numeros, _ ou -")
     if not isinstance(data["name"], str) or not isinstance(data["description"], str):
         raise LayoutError(f"{where}: name e description precisam ser texto")
-    if "category" in data and data["category"] not in ("Rede", "Monitoramento", "Forense", "Pentest", "Wi-fi", "OSINT"):
+    if "category" in data and data["category"] not in (
+        "Rede", "Monitoramento", "Forense", "Pentest", "Wi-fi", "OSINT",
+        "Blue", "Red", "Reverse", "Malware", "Cloud", "SIEM", "DevSecOps",
+    ):
         raise LayoutError(f"{where}: categoria invalida")
     if not isinstance(data["system_prompt"], str) or not isinstance(data["panes"], list):
         raise LayoutError(f"{where}: system_prompt deve ser texto e panes uma lista")

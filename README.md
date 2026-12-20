@@ -60,9 +60,9 @@ Chaves disponiveis: `GROQ_API_KEY`, `XAI_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_
 
 ## Perfis e personalizacao
 
-O menu organiza layouts nas categorias Rede, Monitoramento, Forense, Pentest, Wi-fi e OSINT. Use ←/→ para trocar de categoria e ↑/↓ para percorrer os layouts; Enter abre o selecionado. As instruções ficam no rodapé do menu. A arte ASCII usa `800-hands.txt` do projeto [JuliBooli/michelangelo](https://github.com/JuliBooli/michelangelo), ajustada para preencher a tela; o menu fica sobreposto na faixa inferior. Crie layouts locais em `~/.config/fjr/layouts/*.json`, incluindo `category` com um desses nomes, mais `id`, `name`, `description`, `system_prompt` e `panes`. Cada pane define `title` e opcionalmente `command` como lista de argumentos. Sao aceitos ate cinco panes de ferramentas, alem da pane de IA na faixa inferior.
+O menu organiza layouts nas categorias Rede, Monitoramento, Forense, Pentest, Wi-fi, OSINT, Blue, Red, Reverse, Malware, Cloud, SIEM e DevSecOps. Use ←/→ para trocar de categoria e ↑/↓ para percorrer os layouts; Enter abre o selecionado. As instruções ficam no rodapé do menu. A arte ASCII usa `800-hands.txt` do projeto [JuliBooli/michelangelo](https://github.com/JuliBooli/michelangelo), ajustada para preencher a tela; o menu fica sobreposto na faixa inferior. Crie layouts locais em `~/.config/fjr/layouts/*.json`, incluindo `category` com um desses nomes, mais `id`, `name`, `description`, `system_prompt` e `panes`. Cada pane define `title` e opcionalmente `command` como lista de argumentos. Sao aceitos ate cinco panes de ferramentas, alem da pane de IA na faixa inferior.
 
-No menu, **E** edita um perfil (cria uma copia local para perfis distribuidos) ou cria um novo. **X** remove somente perfis locais, mediante confirmacao digitada. Salvar ocorre apenas depois de validar o JSON; sair do editor ou deixar o ID invalido cancela a gravacao.
+No menu, **E** edita um perfil (cria uma copia local para perfis distribuidos) ou cria um novo, **G** abre a configuracao e **X** remove somente perfis locais, mediante confirmacao digitada. Salvar ocorre apenas depois de validar o JSON; sair do editor ou deixar o ID invalido cancela a gravacao.
 
 Exemplo minimo:
 
