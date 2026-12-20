@@ -32,6 +32,22 @@ class LayoutValidationTests(unittest.TestCase):
         with self.assertRaises(LayoutError):
             validate(data)
 
+    def test_kali_layout_has_two_shared_container_panes(self):
+        path = PACKAGE_LAYOUTS / "kali.json"
+        layout = validate(json.loads(path.read_text(encoding="utf-8")), path)
+        self.assertEqual(len(layout["panes"]), 2)
+        self.assertEqual([pane["command"] for pane in layout["panes"]], [
+            ["fjr", "kali-shell"], ["fjr", "kali-shell"]
+        ])
+
+    def test_kali_wifi_layout_has_two_radio_access_panes(self):
+        path = PACKAGE_LAYOUTS / "kali-wifi.json"
+        layout = validate(json.loads(path.read_text(encoding="utf-8")), path)
+        self.assertEqual(len(layout["panes"]), 2)
+        self.assertEqual([pane["command"] for pane in layout["panes"]], [
+            ["fjr", "kali-radio-shell"], ["fjr", "kali-radio-shell"]
+        ])
+
     def test_context_trim_preserves_complete_starting_user_message(self):
         messages = [
             {"role": "user", "content": "one"},

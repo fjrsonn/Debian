@@ -5,7 +5,7 @@ Launcher de terminal para laboratorios locais de seguranca e operacao assistida 
 ## Requisitos e compatibilidade
 
 - Debian 13 (sistema registrado em `relatorios/lshw.txt`) ou distribuicao Linux semelhante.
-- Python 3.9+, tmux, `iproute2` e `procps`.
+- Python 3.9+, tmux, `iproute2` e `procps`. O perfil Kali usa Podman (preferencial) ou Docker.
 - 4 GiB de RAM e processador Celeron N3010 do equipamento documentado: o FJR e leve, mas ferramentas pesadas devem ser escolhidas pelo operador.
 - Conexao de rede apenas para instalar pacotes, usar provedores de IA ou atualizar o checkout.
 
@@ -20,7 +20,7 @@ chmod +x scripts/install.sh scripts/update.sh
 ./scripts/install.sh
 ```
 
-O instalador usa apt para instalar tmux/Python e ferramentas locais necessarias quando faltam, copia o launcher e os perfis para `~/.local/share/fjr/app`, cria os comandos `FJR` e `fjr` em `~/.local/bin`, prepara o PATH em `~/.profile` e cria `~/.config/fjr/.env` com permissao privada. Abra um novo terminal para usar `FJR` pelo nome. Para atualizar a instalacao a partir deste checkout, execute `./scripts/update.sh`.
+O instalador usa apt para instalar tmux/Python, Podman e ferramentas locais necessarias quando faltam, copia o launcher e os perfis para `~/.local/share/fjr/app`, cria os comandos `FJR` e `fjr` em `~/.local/bin`, prepara o PATH em `~/.profile` e cria `~/.config/fjr/.env` com permissao privada. Abra um novo terminal para usar `FJR` pelo nome. Para atualizar a instalacao a partir deste checkout, execute `./scripts/update.sh`.
 
 Para obter o projeto em outra maquina, clone o repositorio oficial e rode o instalador a partir do checkout:
 
@@ -30,7 +30,7 @@ cd Debian
 ./scripts/install.sh
 ```
 
-O endereco remoto ainda nao esta definido neste checkout. A atualizacao copia os arquivos da arvore local; ela nao executa `git pull` implicitamente.
+A atualizacao copia os arquivos da arvore local; ela nao executa `git pull` implicitamente.
 
 ## Uso
 
@@ -40,9 +40,17 @@ FJR
 
 Escolha um perfil pelo numero. O FJR abre uma sessao tmux chamada `fjr-<perfil>`; a faixa inferior, com aproximadamente 30% da altura, e reservada a IA/Codex. Os terminais de trabalho ficam na area superior. Ao entrar novamente, uma sessao existente e reutilizada. Atalhos comuns do tmux: `Ctrl-b d` desconecta sem encerrar a sessao; `tmux attach -t fjr-rede` reconecta.
 
+O perfil **Kali Linux** abre duas panes no contêiner rootless `fjr-kali`, com `ip`, `ipconfig` (atalho compativel que mostra enderecos Linux), `iw`, Aircrack-ng/`airmon-ng`, Bettercap, `kmod` (`modprobe`/`modinfo`) e ferramentas de terminal. Ele compartilha a rede do Debian para que `iw dev` possa consultar a interface fisica, mas nao recebe permissao para mudar o estado do radio.
+
+Para controle direto do adaptador, escolha **Kali Wi-Fi / Bettercap**. Na primeira abertura, o FJR pede confirmacao e a senha sudo do Debian; entao cria o contêiner persistente `fjr-kali-radio` com rede do host e adiciona as capabilities `NET_ADMIN` e `NET_RAW`, sem montar arquivos do host nem usar `--privileged`. Isso permite a `iw` e ao Bettercap mudar a interface e capturar quadros. Colocar a placa em modo monitor pode derrubar a conexao Wi-Fi do Debian; para manter internet durante o laboratorio, use Ethernet ou um segundo adaptador Wi-Fi. As duas variantes mantem seus arquivos e pacotes em contêineres separados. Use somente em redes e dispositivos cujo escopo voce controla.
+
+No perfil de controle, `ipconfig` mostra os enderecos (e `ipconfig /all` exibe detalhes). Para colocar a interface em monitor manualmente, use `ip link set wlp3s0 down`, `iw dev wlp3s0 set type monitor` e `ip link set wlp3s0 up`; depois, execute `bettercap -iface wlp3s0` e, no prompt do Bettercap, `wifi.recon on`. Para retornar ao modo conectado, use `ip link set wlp3s0 down`, `iw dev wlp3s0 set type managed` e `ip link set wlp3s0 up`; reconecte a rede pelo Debian se necessario.
+
+No Kali, `modprobe` e `modinfo` pertencem ao pacote `kmod`; nao existe pacote chamado `modprobe`. `airmon-ng` pertence a `aircrack-ng`. O perfil comum pode instalar esses pacotes, mas suas capabilities rootless nao permitem que `airmon-ng` altere a interface; use **Kali Wi-Fi / Bettercap** para isso.
+
 Na primeira abertura da pane inferior, escolha chat por API ou Codex CLI. O modo fica salvo em `~/.config/fjr/settings.json`. O Codex roda no workspace proprio daquele perfil em `~/.local/share/fjr/workspaces/<perfil>` e recebe o contexto do perfil por `AGENTS.md`. Se nao estiver instalado, o launcher oferece instala-lo via npm; a autenticacao segue o fluxo oficial do proprio CLI.
 
-No modo API, Groq e o provedor padrao; Grok, OpenAI, Claude e endpoints compativeis continuam disponiveis. Edite `~/.config/fjr/.env` pelo menu de configuracao ou pelo terminal. Nunca compartilhe esse arquivo. O historico por perfil fica em `~/.local/share/fjr/history/`, com permissoes privadas. Cada chamada reutiliza ate oito mensagens recentes; `/limpar` apaga o historico do perfil e `/sair` volta ao shell. `FJR_CONTEXT_TOKENS` limita o historico com uma estimativa conservadora baseada em caracteres, e `FJR_MAX_OUTPUT_TOKENS` limita a resposta. O historico e contexto enviado ao modelo, nao treinamento ou ajuste dos pesos do modelo.
+No modo API, Groq e o provedor padrao; Grok, OpenAI, Claude e endpoints compativeis continuam disponiveis. Edite `~/.config/fjr/.env` pelo menu de configuracao ou pelo terminal. Nunca compartilhe esse arquivo. O historico por perfil fica em `~/.local/share/fjr/history/`, com permissoes privadas. Cada chamada reutiliza ate oito mensagens recentes; `/limpar` apaga o historico do perfil e `/sair` volta ao shell. `FJR_CONTEXT_TOKENS` limita o historico com uma estimativa conservadora baseada em caracteres, `FJR_TERMINAL_CONTEXT_CHARS` limita a captura atual das panes (2.000 caracteres por padrao), e `FJR_MAX_OUTPUT_TOKENS` limita a resposta. O historico e contexto enviado ao modelo, nao treinamento ou ajuste dos pesos do modelo.
 
 ### Provedores e limites
 
@@ -52,7 +60,7 @@ Chaves disponiveis: `GROQ_API_KEY`, `XAI_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_
 
 ## Perfis e personalizacao
 
-Perfis versionados ficam em `layouts/*.json`; perfis locais ficam em `~/.config/fjr/layouts/*.json` e sobrescrevem um perfil do mesmo ID. Cada documento declara `id`, `name`, `description`, `system_prompt` e `panes`. Cada pane define `title` e opcionalmente `command` como lista de argumentos, evitando que o FJR componha um comando a partir de texto livre. Sao aceitos ate cinco panes de ferramentas, alem da pane de IA na faixa inferior.
+O menu organiza layouts nas categorias Rede, Monitoramento, Forense, Pentest, Wi-fi e OSINT. Use ←/→ para trocar de categoria e ↑/↓ para percorrer os layouts; Enter abre o selecionado. As instruções ficam no rodapé do menu. A arte ASCII usa `800-hands.txt` do projeto [JuliBooli/michelangelo](https://github.com/JuliBooli/michelangelo), ajustada para preencher a tela; o menu fica sobreposto na faixa inferior. Crie layouts locais em `~/.config/fjr/layouts/*.json`, incluindo `category` com um desses nomes, mais `id`, `name`, `description`, `system_prompt` e `panes`. Cada pane define `title` e opcionalmente `command` como lista de argumentos. Sao aceitos ate cinco panes de ferramentas, alem da pane de IA na faixa inferior.
 
 No menu, **E** edita um perfil (cria uma copia local para perfis distribuidos) ou cria um novo. **X** remove somente perfis locais, mediante confirmacao digitada. Salvar ocorre apenas depois de validar o JSON; sair do editor ou deixar o ID invalido cancela a gravacao.
 
@@ -97,7 +105,9 @@ FJR / fjr (launcher)
 │   ├── ai.py                # cliente HTTP API e historico limitado
 │   ├── cli.py               # launcher, menus e fluxo Codex
 │   ├── config.py            # caminhos XDG e leitura de .env
+│   ├── kali.py              # contêiner Kali compartilhado pelas duas panes
 │   ├── layouts.py           # parse, validacao e operacoes de layout
+│   ├── terminal_context.py  # captura limitada e mascara saida das panes
 │   └── tmux_engine.py       # criacao/reuso de sessoes e panes
 └── tests/                   # verificacoes locais sem servicos externos
 ```
@@ -106,7 +116,8 @@ FJR / fjr (launcher)
 
 - Os perfis Red sao para ambientes locais e autorizados. O projeto nao dispara scans, exploracao, alteracoes de firewall ou comandos com `sudo` por conta propria.
 - Os comandos declarados nos JSON sao executados como o usuario atual; revise perfis locais antes de abri-los.
-- A IA por API recebe o prompt de perfil e as mensagens recentes do chat. Ela nao le os terminais ou arquivos locais automaticamente.
+- A IA por API recebe, a cada pergunta, as ultimas 70 linhas de cada pane de ferramentas do layout atual. A captura e temporaria e nao entra no historico local; padroes comuns de chaves, tokens, senhas e chaves privadas sao mascarados. A mascara e uma protecao de melhor esforco: nao mostre dados secretos no terminal, pois o trecho capturado e enviado ao provedor API escolhido. Use `/panes` para inspecionar o contexto enviado.
+- Codex pode consultar a mesma captura quando precisar diagnosticar o layout executando `fjr context --layout <id-do-layout>`. O contexto inclui saida recente das panes de ferramentas, sem a pane de IA.
 - O Codex CLI pode ler e modificar arquivos dentro do workspace daquele perfil conforme o modo de aprovacao escolhido no proprio CLI; a primeira autenticacao e feita pelo usuario.
 - Nao coloque tokens, dados pessoais ou evidencias sensiveis em provedores externos sem avaliar as regras da organizacao.
 - O launcher nao grava saida de terminal nem executa atualizacao remota sem acao do usuario.

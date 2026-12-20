@@ -11,5 +11,8 @@ mkdir -p "$APP_DIR/src" "$APP_DIR/layouts"
 cp -a "$SOURCE_DIR/src/fjr" "$APP_DIR/src/"
 cp -a "$SOURCE_DIR/layouts/." "$APP_DIR/layouts/"
 cp "$SOURCE_DIR/.env.example" "$APP_DIR/.env.example"
+if ! command -v podman >/dev/null 2>&1; then
+  echo "Aviso: o perfil Kali requer Podman. Instale com: sudo apt-get install podman"
+fi
 echo "FJR atualizado a partir de: $SOURCE_DIR"
 echo "As configuracoes e historicos pessoais foram preservados."

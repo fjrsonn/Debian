@@ -18,5 +18,8 @@ package-dir = {"" = "src"}
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+fjr = ["creation_of_ascii/*.txt"]
+
 [tool.setuptools.data-files]
 "share/fjr/layouts" = ["layouts/*.json"]

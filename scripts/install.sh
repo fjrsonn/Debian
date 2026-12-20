@@ -11,10 +11,10 @@ if ! command -v apt-get >/dev/null 2>&1; then
   echo "Este instalador requer Debian/Ubuntu com apt-get." >&2
   exit 1
 fi
-if ! command -v tmux >/dev/null 2>&1 || ! command -v python3 >/dev/null 2>&1 || ! command -v ip >/dev/null 2>&1 || ! command -v ss >/dev/null 2>&1; then
-  echo "Instalando dependencias base (tmux e Python 3)..."
+if ! command -v tmux >/dev/null 2>&1 || ! command -v python3 >/dev/null 2>&1 || ! command -v ip >/dev/null 2>&1 || ! command -v ss >/dev/null 2>&1 || ! command -v podman >/dev/null 2>&1; then
+  echo "Instalando dependencias base (tmux, Python 3, ferramentas de rede e Podman)..."
   sudo apt-get update
-  sudo apt-get install -y tmux python3 iproute2 procps
+  sudo apt-get install -y tmux python3 iproute2 procps podman
 fi
 
 mkdir -p "$APP_DIR/src" "$APP_DIR/layouts" "$CONFIG_HOME/fjr" "$DATA_HOME/fjr/history" "$DATA_HOME/fjr/workspaces" "$BIN_DIR"
